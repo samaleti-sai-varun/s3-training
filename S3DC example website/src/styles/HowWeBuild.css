@@ -1,0 +1,79 @@
+#how-we-build{
+    padding: 120px 80px;
+    background-color: #080808;
+}
+
+.stage-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:50px 0;
+}
+
+.stage-buttons button{
+    padding:12px 24px;
+    background:none;
+    border:1px solid rgba(212,21,20,.3);
+    border-radius:999px;
+    color:#CDCBCA;
+    cursor:pointer;
+    transition:.3s ease;
+}
+.left-content h2 span{
+    color: #D41514;
+}
+
+.left-content #how{
+    font-size: 60px;
+}
+.active-btn{
+    transform: scale(1.05);
+    background:#D41514 !important;
+    color:white !important;
+    box-shadow: 
+    0 0 15px rgba(212,21,20,.3),
+    0 0 10px rgba(212,21,20,3);
+}
+
+.process-card{
+    padding:40px;
+    border-radius:25px;
+    background:
+    rgba(255,255,255,.03);
+    border:
+    1px solid rgba(212,21,20,.15);
+    min-height:300px;
+}
+.process-card span span{
+    color: #D41514;
+}
+.process-card span{
+    letter-spacing: 5px;
+    font-weight: 800;
+    font-size: 20px;
+    font-family: ui-monospace, Consolas, monospace;
+}
+.process-card h3{
+    font-size:48px;
+    margin:20px 0;
+    color:#CDCBCA;
+
+}
+.process-card hr{
+    color: #D41514;
+}
+#description{
+    line-height:1.8;
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    padding: 0 0 10px 0;
+}
+.process-card p{
+    margin-top: 5px;
+    line-height:1.8;
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 700 ;
+}
+

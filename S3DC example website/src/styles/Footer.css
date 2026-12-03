@@ -1,0 +1,21 @@
+footer{
+  padding:50px;
+
+  text-align:center;
+
+  border-top:1px solid rgba(212,21,20,.2);
+
+  background:#080808;
+}
+
+footer h3{
+  color:#CDCBCA;
+
+  margin-bottom:15px;
+}
+
+footer p{
+  color:#a8a8a8;
+
+  margin:10px 0;
+}

@@ -1,0 +1,213 @@
+#careers-page{
+    padding:140px 80px;
+    background:#080808;
+}
+
+.careers-hero{
+    max-width:1000px;
+}
+
+.careers-hero h1{
+    font-size:72px;
+    line-height:1.1;
+    color:#CDCBCA;
+    margin:25px 0;
+}
+
+.careers-hero h1 span{
+    color:#D41514;
+}
+
+.hero-description{
+    max-width:700px;
+    color:#9da4ad;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* Buttons */
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    margin-top:40px;
+}
+
+#position-btn,
+#trainee-btn,
+.career-btn{
+    border:none;
+    border-radius:999px;
+    padding:14px 28px;
+
+    background:#CDCBCA;
+    color:#080808;
+
+    font-weight:600;
+    cursor:pointer;
+
+    transition:.3s ease;
+}
+
+#position-btn:hover,
+#trainee-btn:hover,
+.career-btn:hover{
+    background:#D41514;
+    color:#CDCBCA;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+      0 0 15px rgba(212,21,20,.6),
+      0 0 30px rgba(212,21,20,.3);
+}
+
+/* Open Position */
+
+#positions{
+    margin-top:120px;
+}
+
+.job-card{
+    padding:40px;
+
+    border-radius:24px;
+
+    background:
+    rgba(255,255,255,.03);
+
+    border:
+    1px solid rgba(212,21,20,.2);
+
+    margin-top:30px;
+}
+
+.job-status{
+    color:#D41514;
+    letter-spacing:3px;
+    font-size:14px;
+}
+
+.job-card h2{
+    color:#CDCBCA;
+    margin:20px 0;
+}
+
+.job-description{
+    color:#9da4ad;
+    line-height:1.8;
+}
+
+.job-meta{
+    display:flex;
+    gap:25px;
+    margin-top:30px;
+    color:#CDCBCA;
+}
+
+/* Culture */
+
+.culture-section{
+    margin-top:120px;
+}
+
+.culture-section h2{
+    color:#CDCBCA;
+    margin-bottom:40px;
+}
+
+.culture-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.culture-card{
+    padding:30px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.03);
+
+    border:
+    1px solid rgba(212,21,20,.2);
+
+    transition:.3s;
+}
+
+.culture-card:hover{
+    transform:translateY(-5px);
+    border-color:#D41514;
+}
+
+.culture-card span{
+    color:#D41514;
+    font-weight:700;
+}
+
+.culture-card h3{
+    color:#CDCBCA;
+    margin:20px 0;
+}
+
+.culture-card p{
+    color:#9da4ad;
+    line-height:1.8;
+}
+
+/* CTA Sections */
+
+.training-cta,
+.career-contact{
+    margin-top:120px;
+    text-align:center;
+}
+
+.training-cta h2,
+.career-contact h2{
+    color:#CDCBCA;
+    font-size:52px;
+}
+
+.training-cta p{
+    color:#9da4ad;
+    margin:20px 0 30px;
+}
+
+/* Responsive */
+
+@media(max-width:1000px){
+
+    .culture-grid{
+        grid-template-columns:1fr;
+    }
+
+    .careers-hero h1{
+        font-size:52px;
+    }
+}
+
+@media(max-width:768px){
+
+    #careers-page{
+        padding:120px 25px;
+    }
+
+    .careers-hero h1{
+        font-size:38px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .job-meta{
+        flex-direction:column;
+    }
+
+    .training-cta h2,
+    .career-contact h2{
+        font-size:32px;
+    }
+}
