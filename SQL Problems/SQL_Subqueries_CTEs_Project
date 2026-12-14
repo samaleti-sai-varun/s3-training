@@ -1,0 +1,230 @@
+-- ============================================
+-- COLLEGE DATABASE PROJECT
+-- Topics Covered:
+-- 1. Joins
+-- 2. Group By
+-- 3. Having
+-- 4. Subqueries
+-- 5. Correlated Subqueries
+-- 6. Common Table Expressions (CTEs)
+-- ============================================
+
+
+-- ============================================
+-- STEP 1: Create Database
+-- ============================================
+
+CREATE DATABASE college_db;
+
+USE college_db;
+
+
+-- ============================================
+-- STEP 2: Create Students Table
+-- Stores student details
+-- ============================================
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50),
+    age INT,
+    city VARCHAR(50),
+    marks INT
+);
+
+
+-- ============================================
+-- STEP 3: Insert Data into Students Table
+-- ============================================
+
+INSERT INTO students VALUES
+(1,'Rahul',20,'Hyderabad',85),
+(2,'Priya',21,'Chennai',92),
+(3,'Arun',19,'Bangalore',76),
+(4,'Sneha',22,'Mumbai',88),
+(5,'Kiran',20,'Pune',70),
+(6,'Anil',21,'Delhi',65),
+(7,'Meena',20,'Hyderabad',95),
+(8,'Ravi',22,'Chennai',78),
+(9,'Pooja',21,'Bangalore',90),
+(10,'Ajay',20,'Mumbai',60);
+
+
+-- ============================================
+-- STEP 4: Create Courses Table
+-- Each student is enrolled in one course
+-- ============================================
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50),
+    fee DECIMAL(10,2),
+    student_id INT,
+    FOREIGN KEY(student_id)
+    REFERENCES students(student_id)
+);
+
+
+-- ============================================
+-- STEP 5: Insert Data into Courses Table
+-- ============================================
+
+INSERT INTO courses VALUES
+(101,'Python',15000,1),
+(102,'Java',18000,2),
+(103,'SQL',12000,3),
+(104,'Python',15000,4),
+(105,'Java',18000,5),
+(106,'SQL',12000,6),
+(107,'Python',15000,7),
+(108,'Java',18000,8),
+(109,'SQL',12000,9),
+(110,'Python',15000,10);
+
+
+-- ============================================
+-- QUERY 1
+-- Display student names along with their course names.
+-- Concept: INNER JOIN
+-- ============================================
+
+SELECT s.student_name,
+       c.course_name
+FROM students s
+JOIN courses c
+ON s.student_id = c.student_id;
+
+
+-- ============================================
+-- QUERY 2
+-- Display student names and course fees.
+-- Concept: INNER JOIN
+-- ============================================
+
+SELECT s.student_name,
+       c.fee
+FROM students s
+JOIN courses c
+ON s.student_id = c.student_id;
+
+
+-- ============================================
+-- QUERY 3
+-- Count the number of students enrolled in each course.
+-- Concept: JOIN + GROUP BY
+-- ============================================
+
+SELECT c.course_name,
+       COUNT(*) AS total_students
+FROM students s
+JOIN courses c
+ON s.student_id = c.student_id
+GROUP BY c.course_name;
+
+
+-- ============================================
+-- QUERY 4
+-- Calculate average marks of students for each course.
+-- Concept: JOIN + GROUP BY + AVG()
+-- ============================================
+
+SELECT c.course_name,
+       AVG(s.marks) AS average_marks
+FROM students s
+JOIN courses c
+ON s.student_id = c.student_id
+GROUP BY c.course_name;
+
+
+-- ============================================
+-- QUERY 5
+-- Find students who scored above overall average marks.
+-- Concept: Subquery
+-- ============================================
+
+SELECT *
+FROM students
+WHERE marks >
+(
+    SELECT AVG(marks)
+    FROM students
+);
+
+
+-- ============================================
+-- QUERY 6
+-- Find the student(s) with the highest marks.
+-- Concept: Subquery + MAX()
+-- ============================================
+
+SELECT *
+FROM students
+WHERE marks =
+(
+    SELECT MAX(marks)
+    FROM students
+);
+
+
+-- ============================================
+-- QUERY 7
+-- Find students whose marks are higher than the
+-- average marks of students from the same city.
+-- Concept: Correlated Subquery
+-- ============================================
+
+SELECT s.student_name,
+       s.marks
+FROM students s
+WHERE marks >
+(
+    SELECT AVG(s2.marks)
+    FROM students s2
+    WHERE s.city = s2.city
+);
+
+
+-- ============================================
+-- QUERY 8
+-- Display cities having more than one student.
+-- Concept: GROUP BY + HAVING
+-- ============================================
+
+SELECT city,
+       COUNT(*) AS total_students
+FROM students
+GROUP BY city
+HAVING COUNT(*) > 1;
+
+
+-- ============================================
+-- QUERY 9
+-- Create a CTE of students who scored more than 80.
+-- Concept: Common Table Expression (CTE)
+-- ============================================
+
+WITH TopStudents AS
+(
+    SELECT *
+    FROM students
+    WHERE marks > 80
+)
+SELECT *
+FROM TopStudents;
+
+
+-- ============================================
+-- QUERY 10
+-- Create a CTE to count students enrolled in each course.
+-- Concept: CTE + GROUP BY
+-- ============================================
+
+WITH CourseCount AS
+(
+    SELECT course_name,
+           COUNT(*) AS total_students
+    FROM courses
+    GROUP BY course_name
+)
+SELECT *
+FROM CourseCount;
